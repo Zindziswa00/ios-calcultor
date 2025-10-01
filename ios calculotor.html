@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iOS Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      width: 360px;
+      background: #1c1c1c;
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    }
+    .display {
+      color: white;
+      font-size: 48px;
+      text-align: right;
+      padding: 20px;
+      background: #000;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+    button {
+      font-size: 24px;
+      padding: 20px;
+      border: none;
+      border-radius: 50%;
+      background: #333;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #444;
+    }
+    button.operator {
+      background: orange;
+    }
+    button.clear {
+      background: #a5a5a5;
+      color: black;
+    }
+    button.zero {
+      grid-column: span 2;
+      border-radius: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">AC</button>
+      <button onclick="input('%')">%</button>
+      <button onclick="input('/')">÷</button>
+      <button class="operator" onclick="input('*')">×</button>
+
+      <button onclick="input('7')">7</button>
+      <button onclick="input('8')">8</button>
+      <button onclick="input('9')">9</button>
+      <button class="operator" onclick="input('-')">−</button>
+
+      <button onclick="input('4')">4</button>
+      <button onclick="input('5')">5</button>
+      <button onclick="input('6')">6</button>
+      <button class="operator" onclick="input('+')">+</button>
+
+      <button onclick="input('1')">1</button>
+      <button onclick="input('2')">2</button>
+      <button onclick="input('3')">3</button>
+      <button class="operator" onclick="calculate()">=</button>
+
+      <button class="zero" onclick="input('0')">0</button>
+      <button onclick="input('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+    let currentInput = '';
+
+    function input(value) {
+      if (currentInput === '0' && value !== '.') {
+        currentInput = '';
+      }
+      currentInput += value;
+      display.textContent = currentInput;
+    }
+
+    function clearDisplay() {
+      currentInput = '';
+      display.textContent = '0';
+    }
+
+    function calculate() {
+      try {
+        const result = eval(currentInput);
+        display.textContent = result;
+        currentInput = result.toString();
+      } catch (e) {
+        display.textContent = 'Error';
+        currentInput = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const key = e.key;
+      if (!isNaN(key) || ['+', '-', '*', '/', '.', '%'].includes(key)) {
+        input(key);
+      } else if (key === 'Enter') {
+        calculate();
+      } else if (key === 'Backspace') {
+        currentInput = currentInput.slice(0, -1);
+        display.textContent = currentInput || '0';
+      } else if (key.toLowerCase() === 'c') {
+        clearDisplay();
+      }
+    });
+  </script>
+</body>
+</html>
+
